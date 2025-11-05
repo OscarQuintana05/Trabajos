@@ -1,15 +1,8 @@
-#ifndef FUNCIONES_H
-#define FUNCIONES_H
+#include <stdio.h>
 
-#define MAX_PRODUCTOS 10
-#define MAX_NOMBRE   50
-
-// Prototipos de funciones
-int ingresarProductos(char nombres[][MAX_NOMBRE], float precios[], int max);
+int ingresarProductos(char nombres[][20], float precios[], int max);
 float calcularTotal(float precios[], int n);
 int indiceMasCaro(float precios[], int n);
 int indiceMasBarato(float precios[], int n);
 float calcularPromedio(float precios[], int n);
-int buscarProducto(char nombres[][MAX_NOMBRE], float precios[], int n, char buscado[]);
-
-#endif
+int buscarProducto(char nombres[][20], float precios[], int n, char buscado[]);

@@ -3,12 +3,12 @@
 #include "funciones.h"
 
 int main() {
-    char nombres[MAX_PRODUCTOS][MAX_NOMBRE];
-    float precios[MAX_PRODUCTOS];
+    char nombres[10][20];
+    float precios[10];
     int cantidad = 0;
     int opcion;
 
-    cantidad = ingresarProductos(nombres, precios, MAX_PRODUCTOS);
+    cantidad = ingresarProductos(nombres, precios, 10);
 
     do {
         printf("\n===== MENU INVENTARIO =====\n");
@@ -27,7 +27,6 @@ int main() {
                 printf("\nPrecio total del inventario: %.2f\n", total);
                 break;
             }
-
             case 2: {
                 int idxCaro = indiceMasCaro(precios, cantidad);
                 int idxBarato = indiceMasBarato(precios, cantidad);
@@ -37,33 +36,28 @@ int main() {
                        nombres[idxBarato], precios[idxBarato]);
                 break;
             }
-
             case 3: {
                 float prom = calcularPromedio(precios, cantidad);
                 printf("\nPrecio promedio: %.2f\n", prom);
                 break;
             }
-
             case 4: {
-                char buscado[MAX_NOMBRE];
+                char buscado[20];
                 printf("\nIngrese el nombre del producto a buscar: ");
-                getchar(); 
-                fgets(buscado, MAX_NOMBRE, stdin);
+                getchar();
+                fgets(buscado, 20, stdin);
                 size_t len = strlen(buscado);
-                if (len > 0 && buscado[len - 1] == '\n') {
+                if (len > 0 && buscado[len - 1] == '\n')
                     buscado[len - 1] = '\0';
-                }
 
                 int idx = buscarProducto(nombres, precios, cantidad, buscado);
-                if (idx == -1) {
+                if (idx == -1)
                     printf("Producto no encontrado.\n");
-                } else {
+                else
                     printf("Producto encontrado: %s, precio: %.2f\n",
                            nombres[idx], precios[idx]);
-                }
                 break;
             }
-
             case 5: {
                 printf("\nLISTA DE PRODUCTOS:\n");
                 for (int i = 0; i < cantidad; i++) {
@@ -71,17 +65,13 @@ int main() {
                 }
                 break;
             }
-
             case 0:
                 printf("\nSaliendo del programa...\n");
                 break;
-
             default:
                 printf("\nOpcion invalida. Intente nuevamente.\n");
         }
-
     } while (opcion != 0);
 
     return 0;
 }
- 
