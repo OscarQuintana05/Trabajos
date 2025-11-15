@@ -3,7 +3,7 @@
 #include "funciones.h"
 
 int main() {
-    char nombres[10][20];
+    char nombres[10][30];
     float precios[10];
     int cantidad = 0;
     int opcion;
